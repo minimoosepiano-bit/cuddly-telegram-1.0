@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinychat"
+version = "0.1.0"
+description = "A ~1.5M parameter chatbot transformer in MLX, with KV cache, mx.compile, and int4 quantization."
+requires-python = ">=3.10"
+dependencies = [
+    "mlx>=0.19.0",
+    "numpy>=1.26",
+    "tqdm>=4.66",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+tinychat-train = "tinychat.train:main"
+tinychat-chat = "tinychat.chat:main"
+tinychat-quantize = "tinychat.quantize:main"
+tinychat-benchmark = "tinychat.benchmark:main"
+tinychat-download = "scripts.download_tinystories:main"
+
+[tool.setuptools.packages.find]
+include = ["tinychat*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

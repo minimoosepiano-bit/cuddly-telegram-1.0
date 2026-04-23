@@ -1,0 +1,4 @@
+mlx>=0.19.0
+numpy>=1.26
+tqdm>=4.66
+requests>=2.31
