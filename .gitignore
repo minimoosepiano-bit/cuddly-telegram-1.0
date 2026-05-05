@@ -17,3 +17,7 @@ data/
 .DS_Store
 .idea/
 .vscode/
+
+# Export artifacts produced when the sandbox can't push directly.
+tinychat.bundle
+tinychat.patch
